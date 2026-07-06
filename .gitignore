@@ -7,3 +7,6 @@ cliente/.angular/
 
 # Archivos temporales
 *.log
+
+# Archivos de bloqueo de Microsoft Word
+~$*
