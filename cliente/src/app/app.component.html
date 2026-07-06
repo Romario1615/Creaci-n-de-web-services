@@ -1,0 +1,79 @@
+<!--
+  app.component.html
+  Vista del componente principal: formulario CRUD, búsqueda por cédula
+  y tabla con la lista de usuarios obtenida desde los web services.
+-->
+<div class="contenedor">
+  <h1>{{ title }}</h1>
+
+  <!-- Mensaje informativo para el usuario -->
+  <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+  <!-- ============ BÚSQUEDA POR CÉDULA (web service GET /usuario/:cedula) ============ -->
+  <section class="tarjeta">
+    <h2>Buscar usuario por cédula</h2>
+    <div class="fila">
+      <input type="text" placeholder="Número de cédula" [(ngModel)]="cedulaBusqueda">
+      <button (click)="buscarPorCedula()">Buscar</button>
+    </div>
+    <!-- Se muestra el resultado solo si se encontró un usuario -->
+    <div *ngIf="usuarioEncontrado" class="resultado">
+      <p><strong>Cédula:</strong> {{ usuarioEncontrado.cedula }}</p>
+      <p><strong>Nombre:</strong> {{ usuarioEncontrado.nombre }} {{ usuarioEncontrado.apellido }}</p>
+      <p><strong>Correo:</strong> {{ usuarioEncontrado.correo }}</p>
+      <p><strong>Teléfono:</strong> {{ usuarioEncontrado.telefono }}</p>
+    </div>
+  </section>
+
+  <!-- ============ FORMULARIO CREAR / ACTUALIZAR (POST y PUT) ============ -->
+  <section class="tarjeta">
+    <h2>{{ modoEdicion ? 'Actualizar usuario' : 'Crear nuevo usuario' }}</h2>
+    <!-- [(ngModel)] enlaza cada campo con el objeto "usuario" del controlador -->
+    <div class="formulario">
+      <!-- La cédula no se puede cambiar cuando se está actualizando -->
+      <input type="text" placeholder="Cédula" [(ngModel)]="usuario.cedula" [disabled]="modoEdicion">
+      <input type="text" placeholder="Nombre" [(ngModel)]="usuario.nombre">
+      <input type="text" placeholder="Apellido" [(ngModel)]="usuario.apellido">
+      <input type="email" placeholder="Correo" [(ngModel)]="usuario.correo">
+      <input type="text" placeholder="Teléfono" [(ngModel)]="usuario.telefono">
+    </div>
+    <div class="fila">
+      <button class="primario" (click)="guardarUsuario()">
+        {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button *ngIf="modoEdicion" (click)="cancelarEdicion()">Cancelar</button>
+    </div>
+  </section>
+
+  <!-- ============ TABLA DE USUARIOS (GET /usuario) ============ -->
+  <section class="tarjeta">
+    <h2>Lista de usuarios</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Cédula</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- *ngFor recorre la lista de usuarios obtenida del web service -->
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.cedula }}</td>
+          <td>{{ u.nombre }}</td>
+          <td>{{ u.apellido }}</td>
+          <td>{{ u.correo }}</td>
+          <td>{{ u.telefono }}</td>
+          <td>
+            <!-- Botones para editar (actualizar) y eliminar cada usuario -->
+            <button class="editar" (click)="editarUsuario(u)">Editar</button>
+            <button class="eliminar" (click)="eliminarUsuario(u.cedula)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

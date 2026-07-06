@@ -1,0 +1,9 @@
+# Dependencias de Node.js (se restauran con npm install)
+node_modules/
+
+# Compilados y cache de Angular
+cliente/dist/
+cliente/.angular/
+
+# Archivos temporales
+*.log

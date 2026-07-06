@@ -1,0 +1,98 @@
+/*
+ * app.component.css
+ * Estilos del componente principal de la aplicación.
+ */
+.contenedor {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #1a5276;
+}
+
+/* Tarjetas que agrupan cada sección */
+.tarjeta {
+  background: #f8f9f9;
+  border: 1px solid #d5d8dc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: #21618c;
+  font-size: 1.1rem;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #aab7b8;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #5d6d7e;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.85; }
+
+button.primario { background: #1a5276; }
+button.editar   { background: #b7950b; margin-right: 4px; }
+button.eliminar { background: #922b21; }
+
+/* Mensaje informativo */
+.mensaje {
+  background: #d6eaf8;
+  border-left: 4px solid #1a5276;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.resultado {
+  margin-top: 10px;
+  background: #eafaf1;
+  border-left: 4px solid #1e8449;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+/* Tabla de usuarios */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #d5d8dc;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #1a5276;
+  color: white;
+}
+
+tr:nth-child(even) { background: #ebf5fb; }
